@@ -187,12 +187,9 @@ jobs:
           make_latest: true
           gh_token: ${{ secrets.GITHUB_TOKEN }}
           body: |
-            ### OpenWrt Image Information
-            - Default IP: `192.168.1.1`
-            - Default username: `root`
-            - Default password: `password`
-            - Default WIFI name: `OpenWrt`
-            - Default WIFI password: `none`
-            ### Install to EMMC
-            - Login to OpenWrt → `System` → `Amlogic Service` → `Install OpenWrt`
-            # p
+              - Default IP: `192.168.0.118`
+              - Default username: `root`
+              - Default password: `password`
+              ### Os kosongan, tambah paket anda sendiri
+              ### os ini hanya untuk stb hg680p/b680h
+              ### salam oprek 🤪
