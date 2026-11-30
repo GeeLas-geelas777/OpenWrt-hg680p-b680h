@@ -187,6 +187,7 @@ jobs:
           make_latest: true
           gh_token: ${{ secrets.GITHUB_TOKEN }}
           body: |
+              ### OpenWrt Image Information
               - Default IP: `192.168.0.118`
               - Default username: `root`
               - Default password: `password`
