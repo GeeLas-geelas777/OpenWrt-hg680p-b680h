@@ -10,3 +10,4 @@ Versi lengkap bisa di unduh di repo ophub asli. https://github.com/ophub/amlogic
 Ini hanya versi saya dan untuk kebutuhan saya..
 -
 Jika anda ingin os openwrt yg ringan tapa paket berat secara bawaan dan tidak butuh ipv6 maka ini cocok untuk anda. Anda bisa pasang apa yang anda butuhkan sendiri....
+-
