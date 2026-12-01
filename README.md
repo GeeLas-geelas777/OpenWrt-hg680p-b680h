@@ -1,5 +1,5 @@
 Supports running OpenWrt on Amlogic, s905x
-==========================================
+
 Wifi : off/mati
 Gunakan vlan trunk atau usb to lan untuk mengeluarkan internet..
 
