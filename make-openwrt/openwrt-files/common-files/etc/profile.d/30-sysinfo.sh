@@ -45,7 +45,7 @@ if [[ -n "${ROOT_PTNAME}" ]]; then
 	PARTITION_PATH="/mnt/${DISK_NAME}${PARTITION_NAME}4"
 fi
 
-# don't edit below here
+# jangan edit klo g paham
 function display() {
 	# $1=name $2=value $3=red_limit $4=minimal_show_limit $5=unit $6=after $7=acs/desc{
 	# battery red color is opposite, lower number
