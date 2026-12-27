@@ -1,5 +1,5 @@
 #=====================================================================================
-# https://github.com/ophub/amlogic-s9xxx-openwrt
+# https://github.com/GeeLas-geelas777/OpenWrt-hg680p-b680h
 # Description:   Build OpenWrt using ImageBuilder
 # Instructions:  https://openwrt.org/docs/guide-user/additional-software/imagebuilder
 # Download from: https://downloads.openwrt.org/releases
@@ -42,10 +42,10 @@ on:
       kernel_repo:
         description: "Set the kernel repository"
         required: false
-        default: "ophub/kernel"
+        default: "GeeLas-geelas777/kernel"
         type: choice
         options:
-          - ophub/kernel
+          - GeeLas-geelas777/kernel
       kernel_usage:
         description: "Set the tags of the stable kernel."
         required: false
@@ -135,12 +135,12 @@ jobs:
           echo "build_tag=OpenWrt_stb_hg680p_b860h_${RELEASES_BRANCH/:/_}_$(date +"%Y.%m.%d-%H%M")" >> ${GITHUB_ENV}
           # Create symbolic link for packaging
           [[ -d "/builder/openwrt" ]] || mkdir -p /builder/openwrt
-          ln -sf /builder/openwrt /home/runner/work/_actions/ophub/amlogic-s9xxx-openwrt/main/openwrt
+          ln -sf /builder/openwrt /home/runner/work/_action/GeeLas-geelas777/OpenWrt-hg680p-b680h/main/openwrt
           df -hT ${PWD}
           echo "status=success" >> ${GITHUB_OUTPUT}
 
       - name: Upload OpenWrt rootfs to Release
-        uses: ophub/upload-to-releases@main
+        uses: GeeLas-geelas777/upload-to-releases@main
         if: ${{ steps.imagebuilder.outputs.status == 'success' && !cancelled() }}
         with:
           tag: ${{ env.build_tag }}
@@ -153,7 +153,7 @@ jobs:
 
       - name: Package OpenWrt for target boards
         if: ${{ steps.imagebuilder.outputs.status == 'success' && !cancelled() }}
-        uses: ophub/amlogic-s9xxx-openwrt@main
+        uses: GeeLas-geelas777/OpenWrt-hg680p-b680h@main
         with:
           openwrt_path: output/*rootfs.tar.gz
           openwrt_ip: ${{ inputs.openwrt_ip }}
