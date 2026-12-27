@@ -140,7 +140,7 @@ jobs:
           echo "status=success" >> ${GITHUB_OUTPUT}
 
       - name: Upload OpenWrt rootfs to Release
-        uses: GeeLas-geelas777/upload-to-releases@main
+        uses: GeeLas-geelas777/OpenWrt-hg680p-b680h/upload-to-releases@main
         if: ${{ steps.imagebuilder.outputs.status == 'success' && !cancelled() }}
         with:
           tag: ${{ env.build_tag }}
