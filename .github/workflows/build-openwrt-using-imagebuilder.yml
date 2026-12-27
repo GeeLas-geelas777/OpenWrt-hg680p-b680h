@@ -42,10 +42,10 @@ on:
       kernel_repo:
         description: "Set the kernel repository"
         required: false
-        default: "GeeLas-geelas777/kernel"
+        default: "ophub/kernel"
         type: choice
         options:
-          - GeeLas-geelas777/kernel
+          - ophub/kernel
       kernel_usage:
         description: "Set the tags of the stable kernel."
         required: false
