@@ -1,51 +1,5 @@
 #!/bin/bash
-#================================================================================================
-#
-# This file is licensed under the terms of the GNU General Public
-# License version 2. This program is licensed "as is" without any
-# warranty of any kind, whether express or implied.
-#
-# This file is a part of the Remake OpenWrt
-# https://github.com/ophub/amlogic-s9xxx-openwrt
-#
-# Description: Automated OpenWrt Image Builder
-# Copyright (C) 2020~ https://github.com/openwrt/openwrt
-# Copyright (C) 2020~ https://github.com/coolsnowwolf/lede
-# Copyright (C) 2020~ https://github.com/immortalwrt/immortalwrt
-# Copyright (C) 2020~ https://github.com/unifreq/openwrt_packit
-# Copyright (C) 2021~ https://github.com/ophub/amlogic-s9xxx-armbian/blob/main/CONTRIBUTORS.md
-# Copyright (C) 2020~ https://github.com/ophub/amlogic-s9xxx-openwrt
-#
-# Command: sudo ./remake
-# Command optional parameters please refer to the source code repository
-#
-#======================================== Functions list ========================================
-#
-# error_msg          : Output error message
-# process_msg        : Output process message
-# clean_model_conf   : Clean the model configuration file
-# mount_try          : Mount the image file with retry
-# get_textoffset     : Get kernel TEXT_OFFSET
-#
-# init_var           : Initialize all variables
-# check_data         : Check the validity of the data
-# find_openwrt       : Find OpenWrt file (openwrt-armsr/*rootfs.tar.gz)
-# git_pull_dir       : Clone files from a git repository
-# download_depends   : Download the dependency files
-# query_kernel       : Query the latest kernel version
-# check_kernel       : Check kernel files integrity
-# download_kernel    : Download the kernel files
-#
-# confirm_version    : Confirm version type
-# make_image         : Create the OpenWrt image file
-# extract_openwrt    : Extract OpenWrt files
-# replace_kernel     : Replace kernel files
-# refactor_bootfs    : Configure bootfs partition
-# refactor_rootfs    : Configure rootfs partition
-# clean_tmp          : Clean up temporary files
-#
-# loop_make          : Loop to make OpenWrt files
-#
+
 #================================ Set make environment variables ================================
 #
 # Related file storage path
@@ -85,7 +39,7 @@ firmware_repo="https://github.com/GeeLas-geelas777/firmware"
 script_repo="https://github.com/GeeLas-geelas777/luci-app-amlogic"
 
 # Set the kernel download repository
-kernel_repo="https://github.com/GeeLas-geelas777/kernel"
+kernel_repo=""https://github.com/ophub/kernel"
 # Set the kernel tags (kernel_xxx) that can be overridden via the [ -u ] parameter
 default_tags="stable"
 kernel_usage=""
