@@ -134,8 +134,6 @@ jobs:
           ${IMAGEBUILDER_SH} ${RELEASES_BRANCH}
           echo "build_tag=OpenWrt_stb_hg680p_b860h_${RELEASES_BRANCH/:/_}_$(date +"%Y.%m.%d-%H%M")" >> ${GITHUB_ENV}
           # Create symbolic link for packaging
-          [[ -d "/builder/openwrt" ]] || mkdir -p /builder/openwrt
-          ln -sf /builder/openwrt /home/runner/work/_action/GeeLas-geelas777/OpenWrt-hg680p-b680h/main/openwrt
           df -hT ${PWD}
           echo "status=success" >> ${GITHUB_OUTPUT}
 
@@ -155,15 +153,15 @@ jobs:
         if: ${{ steps.imagebuilder.outputs.status == 'success' && !cancelled() }}
         uses: GeeLas-geelas777/OpenWrt-hg680p-b680h@main
         with:
-         openwrt_path: /builder/openwrt    # ← langsung ke path asli
-         openwrt_ip: ${{ inputs.openwrt_ip }}
-         openwrt_board: ${{ inputs.openwrt_board }}
-         openwrt_kernel: ${{ inputs.openwrt_kernel }}
-         auto_kernel: ${{ inputs.auto_kernel }}
-         kernel_repo: ${{ inputs.kernel_repo }}
-         kernel_usage: ${{ inputs.kernel_usage }}
-         builder_name: ${{ inputs.builder_name }}
-         openwrt_files: my-files
+          openwrt_path: /builder/openwrt
+          openwrt_ip: ${{ inputs.openwrt_ip }}
+          openwrt_board: ${{ inputs.openwrt_board }}
+          openwrt_kernel: ${{ inputs.openwrt_kernel }}
+          auto_kernel: ${{ inputs.auto_kernel }}
+          kernel_repo: ${{ inputs.kernel_repo }}
+          kernel_usage: ${{ inputs.kernel_usage }}
+          builder_name: ${{ inputs.builder_name }}
+          openwrt_files: my-files
 
       - name: Upload packaged OpenWrt to Release
         uses: ophub/upload-to-releases@main
