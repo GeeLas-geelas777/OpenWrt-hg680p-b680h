@@ -39,7 +39,7 @@ firmware_repo="https://github.com/GeeLas-geelas777/firmware"
 script_repo="https://github.com/GeeLas-geelas777/luci-app-amlogic"
 
 # Set the kernel download repository
-kernel_repo=""https://github.com/ophub/kernel"
+kernel_repo="https://github.com/ophub/kernel"
 # Set the kernel tags (kernel_xxx) that can be overridden via the [ -u ] parameter
 default_tags="stable"
 kernel_usage=""
