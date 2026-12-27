@@ -134,6 +134,8 @@ jobs:
           ${IMAGEBUILDER_SH} ${RELEASES_BRANCH}
           echo "build_tag=OpenWrt_stb_hg680p_b860h_${RELEASES_BRANCH/:/_}_$(date +"%Y.%m.%d-%H%M")" >> ${GITHUB_ENV}
           # Create symbolic link for packaging
+          [[ -d "/builder/openwrt" ]] || mkdir -p /builder/openwrt
+          ln -sf /builder/openwrt /home/runner/work/_actions/ophub/amlogic-s9xxx-openwrt/main/openwrt
           df -hT ${PWD}
           echo "status=success" >> ${GITHUB_OUTPUT}
 
@@ -151,9 +153,9 @@ jobs:
 
       - name: Package OpenWrt for target boards
         if: ${{ steps.imagebuilder.outputs.status == 'success' && !cancelled() }}
-        uses: GeeLas-geelas777/OpenWrt-hg680p-b680h@main
+        uses: ophub/upload-to-releases@main
         with:
-          openwrt_path: /builder/openwrt
+          openwrt_path: output/*rootfs.tar.gz
           openwrt_ip: ${{ inputs.openwrt_ip }}
           openwrt_board: ${{ inputs.openwrt_board }}
           openwrt_kernel: ${{ inputs.openwrt_kernel }}
