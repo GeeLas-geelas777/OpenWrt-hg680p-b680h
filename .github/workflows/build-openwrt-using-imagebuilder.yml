@@ -166,7 +166,7 @@ jobs:
           openwrt_files: my-files
 
       - name: Upload packaged OpenWrt to Release
-        uses: ophub/upload-to-releases@main
+        uses: GeeLas-geelas777/OpenWrt-hg680p-b680h@main
         if: ${{ env.PACKAGED_STATUS == 'success' && !cancelled() }}
         with:
           tag: ${{ env.build_tag }}
