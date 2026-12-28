@@ -29,10 +29,10 @@ on:
       openwrt_kernel:
         description: "Select kernel version"
         required: false
-        default: "6.12.123"
+        default: "6.12.y"
         type: choice
         options:
-          - 6.12.123
+          - 6.12.y
       auto_kernel:
         description: "Auto use the latest kernel"
         required: false
@@ -62,7 +62,7 @@ on:
         default: "GeeLas"
         type: choice
         options:
-          - GeeLas23
+          - GeeLas
 
 env:
   TZ: Etc/UTC
