@@ -3,8 +3,7 @@ Supports running OpenWrt on Amlogic, s905x
 Wifi : off/mati
 Gunakan vlan trunk atau usb to lan untuk mengeluarkan internet..
 
-Tidak mendukung ipv6.
-Karna jalur ipv6 terlalu sulit untuk di atur bagi saya yang awam.
+OpenWrt ini Tidak mendukung ipv6.
 
 Versi lengkap bisa di unduh di repo ophub asli. https://github.com/ophub/amlogic-s9xxx-openwrt
 Ini hanya versi saya dan untuk kebutuhan saya..
