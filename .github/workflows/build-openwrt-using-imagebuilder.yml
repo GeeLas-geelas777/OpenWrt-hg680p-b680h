@@ -29,10 +29,10 @@ on:
       openwrt_kernel:
         description: "Select kernel version"
         required: false
-        default: "6.12.y"
+        default: "6.12.123"
         type: choice
         options:
-          - 6.12.y
+          - 6.12.123
       auto_kernel:
         description: "Auto use the latest kernel"
         required: false
