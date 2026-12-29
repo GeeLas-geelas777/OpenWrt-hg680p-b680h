@@ -142,7 +142,7 @@ jobs:
 
 
       - name: Upload OpenWrt rootfs to Release
-        uses: ophub/upload-to-releases@main
+        uses: GeeLas-geelas777/upload-to-releases@main
         if: ${{ steps.imagebuilder.outputs.status == 'success' && !cancelled() }}
         with:
           tag: ${{ env.build_tag }}
@@ -155,7 +155,7 @@ jobs:
 
       - name: Package OpenWrt for target boards
         if: ${{ steps.imagebuilder.outputs.status == 'success' && !cancelled() }}
-        uses: ophub/amlogic-s9xxx-openwrt@main
+        uses: GeeLas-geelas777/OpenWrt-hg680p-b680h@main
         with:
           openwrt_path: output/*rootfs.tar.gz
           openwrt_ip: ${{ inputs.openwrt_ip }}
@@ -168,7 +168,7 @@ jobs:
           openwrt_files: my-files
 
       - name: Upload packaged OpenWrt to Release
-        uses: ophub/upload-to-releases@main
+        uses: GeeLas-geelas777/upload-to-releases@main
         if: ${{ env.PACKAGED_STATUS == 'success' && !cancelled() }}
         with:
           tag: ${{ env.build_tag }}
