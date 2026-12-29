@@ -142,16 +142,14 @@ jobs:
 
 
       - name: Upload OpenWrt rootfs to Release
-        uses: GeeLas-geelas777/OpenWrt-hg680p-b680h/upload-to-releases@main
+        uses: softprops/action-gh-release@v3
         if: ${{ steps.imagebuilder.outputs.status == 'success' && !cancelled() }}
         with:
-          tag: ${{ env.build_tag }}
-          artifacts: output/*
-          allow_updates: true
-          remove_artifacts: false
-          replaces_artifacts: true
-          make_latest: true
-          gh_token: ${{ secrets.GITHUB_TOKEN }}
+          tag_name: ${{ env.build_tag }}
+          files: output/*
+          token: ${{ secrets.GITHUB_TOKEN }}
+          overwrite_files: true
+          fail_on_unmatched_files: true
 
       - name: Package OpenWrt for target boards
         if: ${{ steps.imagebuilder.outputs.status == 'success' && !cancelled() }}
@@ -168,16 +166,14 @@ jobs:
           openwrt_files: my-files
 
       - name: Upload packaged OpenWrt to Release
-        uses: GeeLas-geelas777/OpenWrt-hg680p-b680h/upload-to-releases@main
+        uses: softprops/action-gh-release@v3
         if: ${{ env.PACKAGED_STATUS == 'success' && !cancelled() }}
         with:
-          tag: ${{ env.build_tag }}
-          artifacts: ${{ env.PACKAGED_OUTPUTPATH }}/*
-          allow_updates: true
-          remove_artifacts: false
-          replaces_artifacts: true
-          make_latest: true
-          gh_token: ${{ secrets.GITHUB_TOKEN }}
+          tag_name: ${{ env.build_tag }}
+          files: ${{ env.PACKAGED_OUTPUTPATH }}/*
+          token: ${{ secrets.GITHUB_TOKEN }}
+          overwrite_files: true
+          fail_on_unmatched_files: true
           body: |
               ### OpenWrt Image Information
               - Default IP: `192.168.0.118`
@@ -185,4 +181,4 @@ jobs:
               - Default password: `password`
               ### Os kosongan, tambah paket anda sendiri
               ### os ini hanya untuk stb hg680p/b680h
-              ### salam oprek 🤪
+              ### salam oprek 🤪   
