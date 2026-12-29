@@ -1,5 +1,5 @@
 name: "Make OpenWrt"
-author: "https://github.com/GeeLas-geelas777/OpenWrt-hg680p-b680h"
+author: "GeeLas-geelas777/OpenWrt-hg680p-b680h"
 description: "Supports Amlogic, s905x."
 inputs:
   mode:
